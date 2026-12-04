@@ -40,7 +40,8 @@
     "savingsCalc": "حاسبة المدخرات",
     "liveRates": "أسعار مباشرة",
     "configurations": "التكوينات",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "expenses": "المصروفات"
   },
   "header": {
     "baseCurrency": "العملة الأساسية:"
@@ -85,7 +86,8 @@
       "never": "لم يتم",
       "today": "اليوم",
       "yesterday": "أمس",
-      "daysAgo": "منذ {{days}} أيام"
+      "daysAgo": "منذ {{days}} أيام",
+      "thisMonthExpenses": "مصروفات هذا الشهر"
     },
     "breakdown": {
       "title": "توزيع المدخرات",
@@ -124,7 +126,75 @@
       "addSavings": "إضافة مدخرة",
       "typeMoney": "نقد",
       "typeMetal": "معدن"
+    },
+    "netTotal": "صافي الإجمالي"
+  },
+  "debts": {
+    "listTitle": "الديون",
+    "addEntry": "إضافة دين",
+    "addDebt": "إضافة دين",
+    "editDebt": "تعديل الدين",
+    "empty": "لا توجد ديون بعد. أضف المال أو المعدن الذي عليك أو الذي لك عند الآخرين.",
+    "owe": "عليّ",
+    "owedToMe": "لي",
+    "toggleActive": "تفعيل/إيقاف الدين",
+    "confirmDelete": "حذف الدين",
+    "confirmDeleteMessage": "هل أنت متأكد من حذف هذا الدين؟",
+    "form": {
+      "direction": "الاتجاه",
+      "name": "اسم الدين",
+      "namePlaceholder": "مثال: قرض السيارة",
+      "addDebt": "إضافة دين"
     }
+  },
+  "expenses": {
+    "listTitle": "المصروفات",
+    "addEntry": "إضافة مصروف",
+    "addExpense": "إضافة مصروف",
+    "editExpense": "تعديل المصروف",
+    "empty": "لا توجد مصروفات في هذا الشهر بعد. أضف أول مصروف.",
+    "confirmDelete": "حذف المصروف",
+    "confirmDeleteMessage": "هل أنت متأكد من حذف هذا المصروف؟",
+    "summary": "ملخص المصروفات",
+    "overall": "إجمالي المصروفات",
+    "sinceStart": "عدد الأشهر: {{months}}",
+    "average": "المتوسط",
+    "perMonth": "شهريًا",
+    "thisMonth": "هذا الشهر",
+    "historyTitle": "السجل الشهري",
+    "historyDesc": "أشهرك مجمعة حسب السنة. افتح شهرًا لعرض مصروفاته، أو أضف شهرًا آخر.",
+    "current": "الحالي",
+    "countNone": "لا مصروفات",
+    "countOne": "مصروف واحد",
+    "countMany": "{{count}} مصروفات",
+    "backToHistory": "السجل الشهري",
+    "monthTotal": "إجمالي الشهر",
+    "form": {
+      "name": "على ماذا صُرف؟",
+      "namePlaceholder": "مثال: بقالة",
+      "addExpense": "إضافة مصروف"
+    },
+    "addMonth": "إضافة شهر",
+    "addMonthHeader": "إضافة شهر",
+    "pickMonth": "اختر الشهر والسنة. استخدم الأسهم لتغيير السنة.",
+    "add": "إضافة",
+    "yearMonths": "{{count}} أشهر",
+    "removeMonth": "حذف الشهر",
+    "removeMonthConfirm": "حذف {{month}} من السجل؟ لا توجد به مصروفات.",
+    "averageSettings": "إعدادات المتوسط",
+    "averageRangeHeader": "فترة المتوسط",
+    "averageRangeDesc": "اختر الأشهر التي يشملها المتوسط. اترك الحقلين فارغين لاستخدام كل الأشهر.",
+    "startMonth": "شهر البداية",
+    "endMonth": "شهر النهاية",
+    "noLimit": "بدون حد",
+    "allMonths": "كل الأشهر",
+    "rangeFrom": "من {{month}}",
+    "rangeUntil": "حتى {{month}}",
+    "reset": "إعادة تعيين",
+    "yearMonthsOne": "شهر واحد",
+    "removeMonthNamed": "حذف {{month}}",
+    "removeMonthWithExpenses": "حذف {{month}} و{{count}} مصروفات؟ لا يمكن التراجع عن ذلك.",
+    "removeMonthWithOne": "حذف {{month}} ومصروفه الوحيد؟ لا يمكن التراجع عن ذلك."
   },
   "goals": {
     "listTitle": "الأهداف",
@@ -615,7 +685,15 @@
     "baseCurrencyChanged": "تم تغيير العملة الأساسية إلى {{code}}",
     "syncIntervalChanged": "تم تغيير فترة المزامنة",
     "metalsCleared": "تم مسح أسعار المعادن المخصصة",
-    "metalsClearedDetail": "كانت قيمها مرتبطة بالعملة الأساسية السابقة."
+    "metalsClearedDetail": "كانت قيمها مرتبطة بالعملة الأساسية السابقة.",
+    "debtAdded": "تمت إضافة الدين",
+    "debtUpdated": "تم تحديث الدين",
+    "expenseAdded": "تمت إضافة المصروف",
+    "expenseUpdated": "تم تحديث المصروف",
+    "monthAdded": "تمت إضافة {{month}}",
+    "monthExists": "{{month}} موجود بالفعل في السجل",
+    "monthRemoved": "تم حذف الشهر",
+    "averageRangeSaved": "تم تحديث فترة المتوسط"
   },
   "confirm": {
     "deleteEntry": "حذف المدخرة",
