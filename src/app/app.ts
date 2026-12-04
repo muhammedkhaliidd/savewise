@@ -10,6 +10,7 @@ import { SavingsStore } from './stores/savings.store';
 import { GoalsStore } from './stores/goals.store';
 import { SavingsCalcStore } from './stores/savings-calc.store';
 import { DebtsStore } from './stores/debts.store';
+import { ExpensesStore } from './stores/expenses.store';
 import { RouterOutlet } from '@angular/router';
 import { AppLayoutComponent } from './core/layout/app-layout/app-layout.component';
 
@@ -30,6 +31,7 @@ import { AppLayoutComponent } from './core/layout/app-layout/app-layout.componen
     MetalPriceStore,
     SavingsStore,
     DebtsStore,
+    ExpensesStore,
     GoalsStore,
     SavingsCalcStore,
   ],

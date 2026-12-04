@@ -14,6 +14,15 @@ export const routes: Routes = [
         loadComponent: () => import('./features/savings/savings').then((m) => m.Savings),
       },
       {
+        path: 'expenses',
+        loadComponent: () => import('./features/expenses/expenses').then((m) => m.Expenses),
+      },
+      {
+        path: 'expenses/:month',
+        loadComponent: () =>
+          import('./features/expenses/expense-month').then((m) => m.ExpenseMonth),
+      },
+      {
         path: 'goals',
         loadComponent: () => import('./features/goals/goals').then((m) => m.Goals),
       },

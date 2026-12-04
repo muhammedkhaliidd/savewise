@@ -5,6 +5,7 @@ import type { MetalPricesState } from '../../features/metals/models/metal-price.
 import type { GoalsState } from '../../features/goals/models/goal.model';
 import type { SavingsCalcState } from '../../features/savings-calc/models/savings-calc.model';
 import type { DebtsState } from '../../features/debts/models/debt-entry.model';
+import type { ExpensesState } from '../../features/expenses/models/expense-entry.model';
 
 const STORAGE_KEYS = {
   EXCHANGE_RATES: 'money-calc-rates',
@@ -13,6 +14,7 @@ const STORAGE_KEYS = {
   GOALS: 'money-calc-goals',
   SAVINGS_CALC: 'money-calc-savings-calc',
   DEBTS: 'money-calc-debts',
+  EXPENSES: 'money-calc-expenses',
 } as const;
 
 @Injectable({
@@ -73,6 +75,15 @@ export class StorageService {
     return data ? JSON.parse(data) : null;
   }
 
+  saveExpenses(state: ExpensesState): void {
+    localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(state));
+  }
+
+  loadExpenses(): ExpensesState | null {
+    const data = localStorage.getItem(STORAGE_KEYS.EXPENSES);
+    return data ? JSON.parse(data) : null;
+  }
+
   clearAll(): void {
     localStorage.removeItem(STORAGE_KEYS.EXCHANGE_RATES);
     localStorage.removeItem(STORAGE_KEYS.SAVINGS);
@@ -80,5 +91,6 @@ export class StorageService {
     localStorage.removeItem(STORAGE_KEYS.GOALS);
     localStorage.removeItem(STORAGE_KEYS.SAVINGS_CALC);
     localStorage.removeItem(STORAGE_KEYS.DEBTS);
+    localStorage.removeItem(STORAGE_KEYS.EXPENSES);
   }
 }

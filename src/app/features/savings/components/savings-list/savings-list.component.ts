@@ -49,8 +49,16 @@ export class SavingsListComponent {
   baseCurrency = input.required<string>();
   exchangeStore = input.required<InstanceType<typeof ExchangeRateStore>>();
   metalStore = input.required<InstanceType<typeof MetalPriceStore>>();
-  /** `debt` shows debt wording, a direction tag, and signed (−/+) values. */
-  variant = input<'savings' | 'debt'>('savings');
+  /**
+   * `debt` shows debt wording, a direction tag, and signed (−/+) values. `expense` shows expense
+   * wording, minus-signed values and no Active toggle.
+   */
+  variant = input<'savings' | 'debt' | 'expense'>('savings');
+  /**
+   * Overrides how an entry is valued in the base currency (expenses show the value saved with
+   * them, not today's rates). Defaults to live valuation.
+   */
+  valueFn = input<((entry: SavingsEntry) => number | null) | null>(null);
   deleteEntry = output<string>();
   editEntry = output<SavingsEntry>();
   addEntry = output<void>();
@@ -63,11 +71,13 @@ export class SavingsListComponent {
   });
 
   readonly isDebt = computed(() => this.variant() === 'debt');
+  readonly isExpense = computed(() => this.variant() === 'expense');
 
-  /** i18n keys / icon that differ between the savings and debt variants. */
-  readonly text = computed(() =>
-    this.isDebt()
-      ? {
+  /** i18n keys / icon that differ between the variants. */
+  readonly text = computed(() => {
+    switch (this.variant()) {
+      case 'debt':
+        return {
           icon: 'pi pi-credit-card',
           title: 'debts.listTitle',
           add: 'debts.addEntry',
@@ -75,8 +85,19 @@ export class SavingsListComponent {
           toggleActive: 'debts.toggleActive',
           deleteHeader: 'debts.confirmDelete',
           deleteMessage: 'debts.confirmDeleteMessage',
-        }
-      : {
+        };
+      case 'expense':
+        return {
+          icon: 'pi pi-receipt',
+          title: 'expenses.listTitle',
+          add: 'expenses.addEntry',
+          empty: 'expenses.empty',
+          toggleActive: 'savings.toggleActive',
+          deleteHeader: 'expenses.confirmDelete',
+          deleteMessage: 'expenses.confirmDeleteMessage',
+        };
+      default:
+        return {
           icon: 'pi pi-wallet',
           title: 'savings.listTitle',
           add: 'savings.addEntry',
@@ -84,8 +105,9 @@ export class SavingsListComponent {
           toggleActive: 'savings.toggleActive',
           deleteHeader: 'confirm.deleteEntry',
           deleteMessage: 'confirm.deleteEntryMessage',
-        },
-  );
+        };
+    }
+  });
 
   directionOf(entry: SavingsEntry): DebtDirection | null {
     return this.isDebt() ? ((entry as Partial<DebtEntry>).direction ?? 'owe') : null;
@@ -109,6 +131,7 @@ export class SavingsListComponent {
 
   /** Sign shown before the base-currency value: debts I owe are minus, owed to me is plus. */
   valueSign(entry: SavingsEntry): string {
+    if (this.isExpense()) return '−';
     const direction = this.directionOf(entry);
     if (direction === 'owe') return '−';
     if (direction === 'owedToMe') return '+';
@@ -116,7 +139,7 @@ export class SavingsListComponent {
   }
 
   valueClass(entry: SavingsEntry): string {
-    return this.directionOf(entry) === 'owe'
+    return this.isExpense() || this.directionOf(entry) === 'owe'
       ? 'font-semibold text-rose-600 dark:text-rose-400'
       : 'font-semibold text-[var(--color-primary)]';
   }
@@ -126,6 +149,8 @@ export class SavingsListComponent {
   }
 
   convertedAmount(entry: SavingsEntry): number | null {
+    const valueFn = this.valueFn();
+    if (valueFn) return valueFn(entry);
     return valueEntryInBase(
       entry,
       this.exchangeStore().getRateToBase(),

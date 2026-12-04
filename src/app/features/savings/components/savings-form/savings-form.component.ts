@@ -64,11 +64,15 @@ export class SavingsFormComponent {
 
   baseCurrency = input.required<string>();
   editMode = input(false);
-  /** `debt` adds a direction (I owe / owed to me) and debt wording; same fields otherwise. */
-  variant = input<'savings' | 'debt'>('savings');
+  /**
+   * `debt` adds a direction (I owe / owed to me) and debt wording; `expense` uses expense wording
+   * and has no Active toggle (expenses are history, not balances); same fields otherwise.
+   */
+  variant = input<'savings' | 'debt' | 'expense'>('savings');
   entryAdded = output<SavingsFormValue>();
 
   readonly isDebt = computed(() => this.variant() === 'debt');
+  readonly isExpense = computed(() => this.variant() === 'expense');
 
   readonly directionOptions = computed(() => {
     this.langTick();
@@ -86,20 +90,29 @@ export class SavingsFormComponent {
     ];
   });
 
-  /** i18n keys that differ between the savings and debt variants. */
-  readonly text = computed(() =>
-    this.isDebt()
-      ? {
+  /** i18n keys that differ between the variants. */
+  readonly text = computed(() => {
+    switch (this.variant()) {
+      case 'debt':
+        return {
           name: 'debts.form.name',
           namePlaceholder: 'debts.form.namePlaceholder',
           submit: 'debts.form.addDebt',
-        }
-      : {
+        };
+      case 'expense':
+        return {
+          name: 'expenses.form.name',
+          namePlaceholder: 'expenses.form.namePlaceholder',
+          submit: 'expenses.form.addExpense',
+        };
+      default:
+        return {
           name: 'savings.form.name',
           namePlaceholder: 'savings.form.namePlaceholder',
           submit: 'savings.form.addSavings',
-        },
-  );
+        };
+    }
+  });
 
   readonly allCurrencies = computed(() => this.currencyService.getAllCurrencies());
 

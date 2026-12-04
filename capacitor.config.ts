@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.savewise.app',
-  appName: 'save wise',
+  appName: 'SaveWise',
   webDir: 'dist/money-calculator/browser',
   server: {
     androidScheme: 'https',

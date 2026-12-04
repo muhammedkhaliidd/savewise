@@ -21,7 +21,7 @@ import { SIDE_NAV_ITEMS, TAB_ITEMS } from '../../constants/nav-items';
       <a
         [routerLink]="item.route"
         routerLinkActive="bg-[var(--color-primary)]/15 !text-[var(--color-primary)]"
-        [routerLinkActiveOptions]="{ exact: true }"
+        [routerLinkActiveOptions]="{ exact: !item.matchPrefix }"
         class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-primary)]/5 transition-all duration-200"
         [attr.aria-current]="isActive(item.route) ? 'page' : null"
         (click)="itemClick.emit()"
@@ -38,7 +38,7 @@ import { SIDE_NAV_ITEMS, TAB_ITEMS } from '../../constants/nav-items';
       <a
         [routerLink]="item.route"
         routerLinkActive="bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-r-2 border-[var(--color-primary)]"
-        [routerLinkActiveOptions]="{ exact: true }"
+        [routerLinkActiveOptions]="{ exact: !item.matchPrefix }"
         class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-[var(--color-text)] hover:bg-[var(--color-primary)]/5 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/50"
         [attr.aria-current]="isActive(item.route) ? 'page' : null"
         (click)="itemClick.emit()"

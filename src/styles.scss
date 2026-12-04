@@ -305,9 +305,22 @@ app-savings-total .savings-hero__meta {
   }
 }
 
+// Phones: drag by the handle to reorder; the up/down button column only takes space there.
+@media (max-width: 639.98px) {
+  .p-orderlist .p-orderlist-controls {
+    display: none;
+  }
+}
+
 // Keep top-positioned toasts below the status bar / notch (viewport-fit=cover).
 .p-toast[class*='p-toast-top'] {
   margin-top: env(safe-area-inset-top);
+}
+
+// Toast icon: centre it on the title's first line (title line is 1.5rem, icon is 1.125rem).
+.p-toast .p-toast-message-icon {
+  flex-shrink: 0;
+  margin-top: calc((1.5rem - 1.125rem) / 2);
 }
 
 // Styles for PrimeNG ConfirmDialog
@@ -388,5 +401,44 @@ app-savings-total .savings-hero__meta {
   .p-togglebutton {
     flex: 1 1 0;
     min-width: 0;
+  }
+}
+
+// Mobile side menu (drawer): 8px inline padding in the header, content and footer.
+// Global because PrimeNG renders the drawer panel outside the app-layout host.
+.p-drawer.mobile-side-drawer {
+  .p-drawer-header {
+    padding-inline: 0.5rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 0.5rem;
+  }
+
+  .p-drawer-content {
+    padding-inline: 0.5rem;
+  }
+
+  .p-drawer-footer {
+    padding: 0;
+  }
+
+  .p-drawer-footer app-footer > * {
+    padding-inline: 0.5rem;
+  }
+}
+
+// Expenses history: tighter year accordions (more room for the month rows on mobile)
+.expense-years {
+  --p-accordion-header-padding: 0.75rem;
+  --p-accordion-content-padding: 0 0.75rem 0.75rem;
+
+  @media (min-width: 640px) {
+    --p-accordion-header-padding: 1rem;
+    --p-accordion-content-padding: 0 1rem 1rem;
+  }
+
+  // Separators only between years, not under the last one.
+  .p-accordionpanel:last-child {
+    border-bottom-width: 0;
   }
 }

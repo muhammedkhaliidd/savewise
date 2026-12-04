@@ -1,0 +1,88 @@
+<div class="mx-auto grid grid-cols-1 w-full max-w-5xl gap-3 sm:gap-4 md:gap-6">
+  @if (month()) {
+  <section
+    class="flex items-center gap-2 rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-2 pe-3 sm:p-3 sm:pe-4"
+  >
+    <a
+      routerLink="/expenses"
+      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--color-primary)] no-underline transition-colors hover:bg-[var(--color-primary)]/10 focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+      [attr.aria-label]="'expenses.backToHistory' | translate"
+    >
+      <i class="pi pi-arrow-left rtl:rotate-180" aria-hidden="true"></i>
+    </a>
+    <h2 class="min-w-0 flex-1 truncate text-base font-semibold text-[var(--color-text)] sm:text-xl">
+      {{ monthLabel() }}
+    </h2>
+    <p class="shrink-0 text-end leading-tight text-[var(--color-text)]">
+      <span class="block text-[11px] text-[var(--color-text-muted)] sm:text-xs">{{
+        'expenses.monthTotal' | translate
+      }}</span>
+      <span class="text-lg font-bold tabular-nums sm:text-xl">
+        {{ summary()?.total ?? 0 | number : '1.2-2' }}
+        <span class="text-xs font-semibold sm:text-sm">{{
+          exchangeStore.currentBase() | displayCode | translate
+        }}</span>
+      </span>
+    </p>
+    @if (canRemove()) {
+    <p-button
+      icon="pi pi-trash"
+      severity="danger"
+      [outlined]="true"
+      [rounded]="true"
+      size="small"
+      styleClass="shrink-0"
+      [ariaLabel]="'expenses.removeMonthNamed' | translate : { month: monthLabel() }"
+      (onClick)="confirmRemoveMonth()"
+    />
+    }
+  </section>
+
+  <app-savings-list
+    variant="expense"
+    [entries]="entries()"
+    [baseCurrency]="exchangeStore.currentBase()"
+    [exchangeStore]="exchangeStore"
+    [metalStore]="metalStore"
+    [valueFn]="valueFn"
+    (deleteEntry)="expensesStore.deleteEntry($event)"
+    (editEntry)="onEditClicked($event)"
+    (addEntry)="onAddClicked()"
+    (reorder)="onReorder($event)"
+  />
+  }
+</div>
+
+<!-- Edit Expense Dialog -->
+<p-dialog
+  [(visible)]="editDialogVisible"
+  [modal]="true"
+  [header]="'expenses.editExpense' | translate"
+  [style]="{ width: '90vw', maxWidth: '30rem' }"
+  (onShow)="overlayStack.register('edit-expense', () => editDialogVisible.set(false))"
+  (onHide)="overlayStack.release('edit-expense')"
+>
+  <app-savings-form
+    #editExpenseForm
+    variant="expense"
+    [editMode]="true"
+    [baseCurrency]="exchangeStore.currentBase()"
+    (entryAdded)="onEdited($event)"
+  />
+</p-dialog>
+
+<!-- Add Expense Dialog -->
+<p-dialog
+  [(visible)]="addDialogVisible"
+  [modal]="true"
+  [header]="'expenses.addExpense' | translate"
+  [style]="{ width: '90vw', maxWidth: '30rem' }"
+  (onShow)="overlayStack.register('add-expense', () => addDialogVisible.set(false))"
+  (onHide)="overlayStack.release('add-expense')"
+>
+  <app-savings-form
+    variant="expense"
+    [baseCurrency]="exchangeStore.currentBase()"
+    (entryAdded)="onAdded($event)"
+  />
+</p-dialog>

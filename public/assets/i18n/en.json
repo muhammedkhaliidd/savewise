@@ -40,7 +40,8 @@
     "savingsCalc": "Savings Calc",
     "liveRates": "Live Rates",
     "configurations": "Configurations",
-    "settings": "Settings"
+    "settings": "Settings",
+    "expenses": "Expenses"
   },
   "header": {
     "baseCurrency": "Base currency:"
@@ -85,7 +86,8 @@
       "never": "Never",
       "today": "Today",
       "yesterday": "Yesterday",
-      "daysAgo": "{{days}} days ago"
+      "daysAgo": "{{days}} days ago",
+      "thisMonthExpenses": "This Month's Expenses"
     },
     "breakdown": {
       "title": "Savings Breakdown",
@@ -144,6 +146,55 @@
       "namePlaceholder": "e.g., Car loan",
       "addDebt": "Add Debt"
     }
+  },
+  "expenses": {
+    "listTitle": "Expenses",
+    "addEntry": "Add expense",
+    "addExpense": "Add Expense",
+    "editExpense": "Edit Expense",
+    "empty": "No expenses this month yet. Add your first expense.",
+    "confirmDelete": "Delete Expense",
+    "confirmDeleteMessage": "Are you sure you want to delete this expense?",
+    "summary": "Expenses summary",
+    "overall": "Overall expenses",
+    "sinceStart": "Months: {{months}}",
+    "average": "Average",
+    "perMonth": "per month",
+    "thisMonth": "This month",
+    "historyTitle": "Monthly history",
+    "historyDesc": "Your months, grouped by year. Open a month to see its expenses, or add another month.",
+    "current": "Current",
+    "countNone": "No expenses",
+    "countOne": "1 expense",
+    "countMany": "{{count}} expenses",
+    "backToHistory": "Monthly history",
+    "monthTotal": "Month total",
+    "form": {
+      "name": "What was it for?",
+      "namePlaceholder": "e.g., Groceries",
+      "addExpense": "Add Expense"
+    },
+    "addMonth": "Add month",
+    "addMonthHeader": "Add a month",
+    "pickMonth": "Pick the month and year. Use the arrows to change the year.",
+    "add": "Add",
+    "yearMonths": "{{count}} months",
+    "removeMonth": "Remove month",
+    "removeMonthConfirm": "Remove {{month}} from your history? It has no expenses.",
+    "averageSettings": "Average settings",
+    "averageRangeHeader": "Average period",
+    "averageRangeDesc": "Choose which months the average covers. Leave both empty to use all months.",
+    "startMonth": "Start month",
+    "endMonth": "End month",
+    "noLimit": "No limit",
+    "allMonths": "All months",
+    "rangeFrom": "From {{month}}",
+    "rangeUntil": "Until {{month}}",
+    "reset": "Reset",
+    "yearMonthsOne": "1 month",
+    "removeMonthNamed": "Remove {{month}}",
+    "removeMonthWithExpenses": "Delete {{month}} and its {{count}} expenses? This can't be undone.",
+    "removeMonthWithOne": "Delete {{month}} and its 1 expense? This can't be undone."
   },
   "goals": {
     "listTitle": "Goals",
@@ -636,7 +687,13 @@
     "metalsCleared": "Custom metal prices cleared",
     "metalsClearedDetail": "Their values were tied to the previous base currency.",
     "debtAdded": "Debt added",
-    "debtUpdated": "Debt updated"
+    "debtUpdated": "Debt updated",
+    "expenseAdded": "Expense added",
+    "expenseUpdated": "Expense updated",
+    "monthAdded": "{{month}} added",
+    "monthExists": "{{month}} is already in your history",
+    "monthRemoved": "Month removed",
+    "averageRangeSaved": "Average period updated"
   },
   "confirm": {
     "deleteEntry": "Delete Entry",

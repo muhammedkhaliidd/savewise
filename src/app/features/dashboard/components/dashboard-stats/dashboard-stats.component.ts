@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { DisplayCodePipe } from '../../../../core/pipes/display-code.pipe';
 
 export interface NearestTarget {
   label: string;
@@ -10,10 +12,10 @@ export interface NearestTarget {
 
 @Component({
   selector: 'app-dashboard-stats',
-  imports: [TranslateModule, DatePipe],
+  imports: [TranslateModule, DatePipe, DecimalPipe, RouterLink, DisplayCodePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
 
       <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius)] p-3 sm:p-4 flex flex-col gap-1">
         <span class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide">
@@ -56,6 +58,20 @@ export interface NearestTarget {
         <span class="text-base font-bold text-[var(--color-text)] leading-tight">{{ lastUpdatedLabel() }}</span>
       </div>
 
+      <a
+        routerLink="/expenses"
+        class="col-span-2 md:col-span-1 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius)] p-3 sm:p-4 flex flex-col gap-1 no-underline transition-colors hover:border-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+      >
+        <span class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide">
+          <i class="pi pi-receipt text-[var(--color-primary)]" aria-hidden="true"></i>
+          {{ 'dashboard.stats.thisMonthExpenses' | translate }}
+        </span>
+        <span class="text-base font-bold text-[var(--color-text)] leading-tight tabular-nums">
+          {{ thisMonthExpenses() | number : '1.2-2' }}
+          {{ baseCurrency() | displayCode | translate }}
+        </span>
+      </a>
+
     </div>
   `,
 })
@@ -67,6 +83,9 @@ export class DashboardStatsComponent {
   readonly goalsCount = input.required<number>();
   readonly nearestTarget = input.required<NearestTarget | null>();
   readonly lastInputDate = input.required<string | null>();
+  /** This month's expenses (base currency) — links to the Expenses tab. */
+  readonly thisMonthExpenses = input.required<number>();
+  readonly baseCurrency = input.required<string>();
 
   readonly lastUpdatedLabel = computed((): string => {
     this.langTick();

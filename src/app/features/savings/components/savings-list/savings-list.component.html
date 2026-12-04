@@ -1,7 +1,7 @@
 <div
   class="bg-[var(--color-surface)] rounded-[var(--radius)] shadow-sm border border-[var(--color-border)] p-3 sm:p-4"
 >
-  <div class="flex items-center justify-between mb-4">
+  <div class="flex items-center justify-between mb-3 sm:mb-4">
     <h3 class="flex items-center gap-2 text-base font-semibold text-[var(--color-text)] sm:text-lg">
       <i [class]="text().icon + ' text-[var(--color-primary)]'" aria-hidden="true"></i>
       {{ text().title | translate }}
@@ -21,7 +21,7 @@
     {{ text().empty | translate }}
   </p>
   } @else {
-  <div class="min-h-[400px] flex flex-col">
+  <div class="flex flex-col">
     <p-orderList
       [value]="entriesView()"
       [dragdrop]="true"
@@ -90,11 +90,13 @@
           </p>
         </div>
         <div class="flex items-center gap-2">
+          @if (!isExpense()) {
           <p-toggleSwitch
             [ngModel]="entry.active !== false"
             (ngModelChange)="toggleActive.emit({ id: entry.id, active: $event })"
             [ariaLabel]="text().toggleActive | translate"
           />
+          }
           <p-button
             icon="pi pi-pencil"
             severity="secondary"

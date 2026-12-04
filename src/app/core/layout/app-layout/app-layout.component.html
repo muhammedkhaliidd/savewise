@@ -28,15 +28,14 @@
     position="left"
     [modal]="true"
     [showCloseIcon]="true"
-    class="mobile-side-drawer"
-    styleClass="lg:hidden w-[16rem] max-w-[16rem] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    styleClass="mobile-side-drawer lg:hidden w-[16rem] max-w-[16rem] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
   >
     <ng-template pTemplate="header">
       <div class="flex items-center gap-2">
         <img
           src="assets/icons/web-transparent-logo.png"
           alt="SaveWise"
-          class="h-6 w-16 object-contain"
+          class="h-10 w-24 object-contain"
         />
       </div>
     </ng-template>
@@ -60,7 +59,9 @@
     />
 
     <!-- Main scrollable area -->
-    <main class="flex-1 overflow-auto p-3 sm:p-4 md:p-6 lg:p-8 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-8">
+    <main
+      class="flex-1 overflow-auto p-3 sm:p-4 md:p-6 lg:p-8 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-8"
+    >
       <ng-content></ng-content>
     </main>
 

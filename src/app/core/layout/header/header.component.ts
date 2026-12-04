@@ -51,7 +51,7 @@ import { TAB_ITEMS } from '../../constants/nav-items';
           <a
             [routerLink]="item.route"
             routerLinkActive="border-b-2 border-[var(--color-primary)] text-[var(--color-primary)]"
-            [routerLinkActiveOptions]="{ exact: true }"
+            [routerLinkActiveOptions]="{ exact: !item.matchPrefix }"
             class="flex items-center gap-2 px-3 py-2 text-sm text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors whitespace-nowrap"
           >
             <i [class]="item.icon"></i>

@@ -1,0 +1,293 @@
+<div class="mx-auto grid grid-cols-1 w-full max-w-5xl gap-3 sm:gap-4 md:gap-6">
+  <!-- Totals: one card of rows on mobile, three cards from sm up -->
+  <section
+    class="grid grid-cols-1 divide-y divide-[var(--color-border)] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-surface)] sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:border-0 sm:bg-transparent"
+    [attr.aria-label]="'expenses.summary' | translate"
+  >
+    <div
+      class="flex items-center justify-between gap-3 px-3 py-2.5 sm:flex-col sm:items-stretch sm:justify-start sm:gap-1 sm:rounded-[var(--radius)] sm:border sm:border-[var(--color-border)] sm:bg-[var(--color-surface)] sm:p-4"
+    >
+      <div class="min-w-0 sm:contents">
+        <span
+          class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide sm:order-1"
+        >
+          <i class="pi pi-receipt text-[var(--color-primary)]" aria-hidden="true"></i>
+          {{ 'expenses.overall' | translate }}
+        </span>
+        <span
+          class="block truncate text-[11px] text-[var(--color-text-muted)] sm:order-3 sm:text-xs"
+        >
+          {{ 'expenses.sinceStart' | translate : { months: expensesStore.months().length } }}
+        </span>
+      </div>
+      <span
+        class="shrink-0 text-lg font-bold text-[var(--color-text)] tabular-nums sm:order-2 sm:text-2xl"
+      >
+        {{ expensesStore.overallTotal() | number : '1.2-2' }}
+        <span class="text-xs font-semibold">{{
+          exchangeStore.currentBase() | displayCode | translate
+        }}</span>
+      </span>
+    </div>
+    <div
+      class="flex items-center justify-between gap-3 px-3 py-2.5 sm:flex-col sm:items-stretch sm:justify-start sm:gap-1 sm:rounded-[var(--radius)] sm:border sm:border-[var(--color-border)] sm:bg-[var(--color-surface)] sm:p-4"
+    >
+      <div class="min-w-0 sm:contents">
+        <span
+          class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide sm:order-1"
+        >
+          <i class="pi pi-chart-line text-[var(--color-primary)]" aria-hidden="true"></i>
+          {{ 'expenses.average' | translate }}
+          <p-button
+            icon="pi pi-cog"
+            severity="secondary"
+            [text]="true"
+            [rounded]="true"
+            size="small"
+            styleClass="!h-6 !w-6 -my-1"
+            [ariaLabel]="'expenses.averageSettings' | translate"
+            (onClick)="openAverageSettings()"
+          />
+        </span>
+        <span
+          class="block truncate text-[11px] text-[var(--color-text-muted)] sm:order-3 sm:text-xs"
+        >
+          {{ 'expenses.perMonth' | translate }} · {{ averageHint() }}
+        </span>
+      </div>
+      <span
+        class="shrink-0 text-lg font-bold text-[var(--color-text)] tabular-nums sm:order-2 sm:text-2xl"
+      >
+        {{ expensesStore.averagePerMonth() | number : '1.2-2' }}
+        <span class="text-xs font-semibold">{{
+          exchangeStore.currentBase() | displayCode | translate
+        }}</span>
+      </span>
+    </div>
+    <div
+      class="flex items-center justify-between gap-3 px-3 py-2.5 sm:flex-col sm:items-stretch sm:justify-start sm:gap-1 sm:rounded-[var(--radius)] sm:border sm:border-[var(--color-border)] sm:bg-[var(--color-surface)] sm:p-4"
+    >
+      <div class="min-w-0 sm:contents">
+        <span
+          class="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide sm:order-1"
+        >
+          <i class="pi pi-calendar text-[var(--color-primary)]" aria-hidden="true"></i>
+          {{ 'expenses.thisMonth' | translate }}
+        </span>
+        <span
+          class="block truncate text-[11px] text-[var(--color-text-muted)] sm:order-3 sm:text-xs"
+        >
+          {{ currentMonthLabel() }}
+        </span>
+      </div>
+      <span
+        class="shrink-0 text-lg font-bold text-[var(--color-text)] tabular-nums sm:order-2 sm:text-2xl"
+      >
+        {{ expensesStore.thisMonthTotal() | number : '1.2-2' }}
+        <span class="text-xs font-semibold">{{
+          exchangeStore.currentBase() | displayCode | translate
+        }}</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Months, newest first -->
+  <section
+    class="bg-[var(--color-surface)] rounded-[var(--radius)] shadow-sm border border-[var(--color-border)] p-3 sm:p-4"
+  >
+    <div class="mb-3 flex items-center justify-between gap-2 sm:mb-1">
+      <h3
+        class="flex items-center gap-2 text-base font-semibold text-[var(--color-text)] sm:text-lg"
+      >
+        <i class="pi pi-history text-[var(--color-primary)]" aria-hidden="true"></i>
+        {{ 'expenses.historyTitle' | translate }}
+      </h3>
+      <p-button
+        icon="pi pi-plus"
+        [label]="'expenses.addMonth' | translate"
+        [outlined]="true"
+        size="small"
+        (onClick)="openAddMonth()"
+      />
+    </div>
+    <p class="mb-3 hidden text-xs text-[var(--color-text-muted)] sm:block">
+      {{ 'expenses.historyDesc' | translate }}
+    </p>
+
+    <p-accordion
+      [multiple]="true"
+      [value]="openYears()"
+      (valueChange)="onOpenYearsChange($event)"
+      class="expense-years"
+    >
+      @for (group of yearGroups(); track group.year) {
+      <p-accordion-panel [value]="group.year">
+        <p-accordion-header>
+          <span class="flex min-w-0 flex-1 items-center justify-between gap-3 pe-2">
+            <span class="text-base font-bold text-[var(--color-text)]">{{ group.year }}</span>
+            <span class="text-end">
+              <span class="block font-semibold text-[var(--color-text)] tabular-nums">
+                {{ group.total | number : '1.2-2' }}
+                {{ exchangeStore.currentBase() | displayCode | translate }}
+              </span>
+              <span class="block text-xs font-normal text-[var(--color-text-muted)]">
+                @if (group.months.length === 1) { {{ 'expenses.yearMonthsOne' | translate }} } @else
+                { {{ 'expenses.yearMonths' | translate : { count: group.months.length } }} }
+              </span>
+            </span>
+          </span>
+        </p-accordion-header>
+        <p-accordion-content>
+          <ul class="grid gap-2">
+            @for (month of group.months; track month.key) {
+            <li
+              class="flex items-stretch rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] transition-colors hover:border-[var(--color-primary)]"
+            >
+              <a
+                [routerLink]="['/expenses', month.key]"
+                class="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-[var(--radius)] px-3 py-2.5 no-underline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+              >
+                <span class="min-w-0">
+                  <span class="flex items-center gap-2 font-semibold text-[var(--color-text)]">
+                    {{ month.label }}
+                    @if (month.key === currentMonth) {
+                    <span
+                      class="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold leading-none text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                    >
+                      {{ 'expenses.current' | translate }}
+                    </span>
+                    }
+                  </span>
+                  <span class="block text-xs text-[var(--color-text-muted)]">
+                    @if (month.count === 0) { {{ 'expenses.countNone' | translate }} } @else if
+                    (month.count === 1) { {{ 'expenses.countOne' | translate }} } @else {
+                    {{ 'expenses.countMany' | translate : { count: month.count } }} }
+                  </span>
+                </span>
+                <span class="flex shrink-0 items-center gap-2">
+                  <span class="font-semibold text-[var(--color-text)] tabular-nums">
+                    {{ month.total | number : '1.2-2' }}
+                    {{ exchangeStore.currentBase() | displayCode | translate }}
+                  </span>
+                  <i
+                    class="pi pi-chevron-right text-xs text-[var(--color-text-muted)] rtl:rotate-180"
+                    aria-hidden="true"
+                  ></i>
+                </span>
+              </a>
+            </li>
+            }
+          </ul>
+        </p-accordion-content>
+      </p-accordion-panel>
+      }
+    </p-accordion>
+  </section>
+</div>
+
+<!-- Add month -->
+<p-dialog
+  [(visible)]="addMonthVisible"
+  [modal]="true"
+  [header]="'expenses.addMonthHeader' | translate"
+  [style]="{ width: '90vw', maxWidth: '24rem' }"
+  (onShow)="overlayStack.register('add-month', () => addMonthVisible.set(false))"
+  (onHide)="overlayStack.release('add-month')"
+>
+  <p class="mb-3 text-sm text-[var(--color-text-muted)]">{{ 'expenses.pickMonth' | translate }}</p>
+  <p-datepicker
+    view="month"
+    [inline]="true"
+    [ngModel]="pickedMonth()"
+    (ngModelChange)="pickedMonth.set($event)"
+    [ariaLabel]="'expenses.pickMonth' | translate"
+    styleClass="w-full"
+  />
+  <div class="mt-4 flex justify-end gap-2">
+    <p-button
+      [label]="'common.cancel' | translate"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="addMonthVisible.set(false)"
+    />
+    <p-button
+      icon="pi pi-plus"
+      [label]="'expenses.add' | translate"
+      [disabled]="!pickedMonth()"
+      (onClick)="addMonth()"
+    />
+  </div>
+</p-dialog>
+
+<!-- Average range -->
+<p-dialog
+  [(visible)]="averageVisible"
+  [modal]="true"
+  [header]="'expenses.averageRangeHeader' | translate"
+  [focusOnShow]="false"
+  [style]="{ width: '90vw', maxWidth: '26rem' }"
+  (onShow)="overlayStack.register('average-range', () => averageVisible.set(false))"
+  (onHide)="overlayStack.release('average-range')"
+>
+  <p class="mb-4 text-sm text-[var(--color-text-muted)]">
+    {{ 'expenses.averageRangeDesc' | translate }}
+  </p>
+  <div class="grid gap-4">
+    <div class="grid gap-1">
+      <label for="average-start" class="text-sm font-medium text-[var(--color-text)]">
+        {{ 'expenses.startMonth' | translate }}
+      </label>
+      <p-datepicker
+        inputId="average-start"
+        view="month"
+        dateFormat="MM yy"
+        [ngModel]="rangeStart()"
+        (ngModelChange)="rangeStart.set($event)"
+        [maxDate]="rangeEnd()"
+        [showClear]="true"
+        [showIcon]="true"
+        [readonlyInput]="pickerReadonly"
+        [placeholder]="'expenses.noLimit' | translate"
+        class="w-full"
+        inputStyleClass="w-full"
+      />
+    </div>
+    <div class="grid gap-1">
+      <label for="average-end" class="text-sm font-medium text-[var(--color-text)]">
+        {{ 'expenses.endMonth' | translate }}
+      </label>
+      <p-datepicker
+        inputId="average-end"
+        view="month"
+        dateFormat="MM yy"
+        [ngModel]="rangeEnd()"
+        (ngModelChange)="rangeEnd.set($event)"
+        [minDate]="rangeStart()"
+        [showClear]="true"
+        [showIcon]="true"
+        [readonlyInput]="pickerReadonly"
+        [placeholder]="'expenses.noLimit' | translate"
+        class="w-full"
+        inputStyleClass="w-full"
+      />
+    </div>
+  </div>
+  <div class="mt-5 flex flex-wrap justify-between gap-2">
+    <p-button
+      icon="pi pi-refresh"
+      [label]="'expenses.reset' | translate"
+      severity="secondary"
+      [text]="true"
+      (onClick)="resetAverageRange()"
+    />
+    <span class="flex gap-2">
+      <p-button
+        [label]="'common.cancel' | translate"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="averageVisible.set(false)"
+      />
+      <p-button [label]="'common.save' | translate" (onClick)="saveAverageRange()" />
+    </span>
+  </div>
+</p-dialog>

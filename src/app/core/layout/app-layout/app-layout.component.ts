@@ -23,6 +23,7 @@ import { ExchangeRateStore } from '../../../stores/exchange-rate.store';
 import { MetalPriceStore } from '../../../stores/metal-price.store';
 import { SavingsStore } from '../../../stores/savings.store';
 import { DebtsStore } from '../../../stores/debts.store';
+import { ExpensesStore } from '../../../stores/expenses.store';
 import { ToastService } from '../../../core/services/toast.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { NavigationService } from '../../../core/services/navigation.service';
@@ -47,6 +48,7 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   readonly metalStore = inject(MetalPriceStore);
   readonly savingsStore = inject(SavingsStore);
   readonly debtsStore = inject(DebtsStore);
+  private readonly expensesStore = inject(ExpensesStore);
 
   /** Header total: savings minus what I owe plus what is owed to me. */
   readonly netTotal = computed(
@@ -71,6 +73,7 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
     this.metalStore.loadFromStorage();
     this.savingsStore.loadFromStorage();
     this.debtsStore.loadFromStorage();
+    this.expensesStore.loadFromStorage();
     this.maybeInitialSync();
     this.listenToSyncInterval();
 
