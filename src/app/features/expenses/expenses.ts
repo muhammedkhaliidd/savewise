@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -52,7 +59,7 @@ export class Expenses implements OnInit {
 
   readonly currentMonth = currentMonthKey();
   readonly currentMonthLabel = computed(() =>
-    formatMonth(this.currentMonth, this.localeService.locale()),
+    formatMonth(this.currentMonth, this.localeService.locale())
   );
   /** Touch devices pick from the calendar only, so the keyboard can't shift the page and close it. */
   readonly pickerReadonly = isTouchDevice();
@@ -68,7 +75,12 @@ export class Expenses implements OnInit {
   /** Years the user opened or closed; null until they do, meaning "newest year open". */
   private readonly openYearsChoice = signal<string[] | null>(null);
   readonly openYears = computed(
-    () => this.openYearsChoice() ?? this.expensesStore.years().slice(0, 1).map((y) => y.year),
+    () =>
+      this.openYearsChoice() ??
+      this.expensesStore
+        .years()
+        .slice(0, 1)
+        .map((y) => y.year)
   );
 
   /** "All months", or the chosen range in words. */
@@ -121,12 +133,12 @@ export class Expenses implements OnInit {
     if (added) {
       this.toast.success(
         this.translate.instant('toast.saved'),
-        this.translate.instant('toast.monthAdded', { month }),
+        this.translate.instant('toast.monthAdded', { month })
       );
     } else {
       this.toast.info(
         this.translate.instant('expenses.addMonth'),
-        this.translate.instant('toast.monthExists', { month }),
+        this.translate.instant('toast.monthExists', { month })
       );
     }
     void this.router.navigate(['/expenses', key]);
@@ -151,7 +163,7 @@ export class Expenses implements OnInit {
     this.averageVisible.set(false);
     this.toast.success(
       this.translate.instant('toast.saved'),
-      this.translate.instant('toast.averageRangeSaved'),
+      this.translate.instant('toast.averageRangeSaved')
     );
   }
 }

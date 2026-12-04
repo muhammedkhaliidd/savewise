@@ -1,6 +1,9 @@
 @use 'primeicons/primeicons.css';
 @use 'tailwindcss';
 
+// `dark:` utilities follow the app theme (the .dark class set by ThemeService), not the OS setting.
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Brand tokens (SaveWise signature — use consistently, do not replace neutrals)
    * --color-primary: trust, money actions, key accents
@@ -429,6 +432,22 @@ app-savings-total .savings-hero__meta {
 
 // Expenses history: tighter year accordions (more room for the month rows on mobile)
 .expense-years {
+  // A recessed panel inside the card in both themes; the month cards sit on it.
+  --expense-years-bg: #f5f5f4;
+  --p-accordion-header-background: var(--expense-years-bg);
+  --p-accordion-header-hover-background: var(--expense-years-bg);
+  --p-accordion-header-active-background: var(--expense-years-bg);
+  --p-accordion-header-active-hover-background: var(--expense-years-bg);
+  --p-accordion-content-background: var(--expense-years-bg);
+  --p-accordion-panel-border-color: var(--color-border);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--expense-years-bg);
+
+  .dark & {
+    --expense-years-bg: var(--color-bg);
+  }
+
   --p-accordion-header-padding: 0.75rem;
   --p-accordion-content-padding: 0 0.75rem 0.75rem;
 

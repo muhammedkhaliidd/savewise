@@ -93,9 +93,9 @@
 
   <!-- Months, newest first -->
   <section
-    class="bg-[var(--color-surface)] rounded-[var(--radius)] shadow-sm border border-[var(--color-border)] p-3 sm:p-4"
+    class="bg-[var(--color-surface)] rounded-[var(--radius)] shadow-sm border border-[var(--color-border)] py-3 px-2 sm:py-4 sm:px-4"
   >
-    <div class="mb-3 flex items-center justify-between gap-2 sm:mb-1">
+    <div class="mb-2 flex items-center justify-between gap-2 sm:mb-1 px-1">
       <h3
         class="flex items-center gap-2 text-base font-semibold text-[var(--color-text)] sm:text-lg"
       >
@@ -141,7 +141,7 @@
           <ul class="grid gap-2">
             @for (month of group.months; track month.key) {
             <li
-              class="flex items-stretch rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] transition-colors hover:border-[var(--color-primary)]"
+              class="flex items-stretch rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-surface)] dark:bg-[var(--color-bg)] transition-colors hover:border-[var(--color-primary)]"
             >
               <a
                 [routerLink]="['/expenses', month.key]"

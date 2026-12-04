@@ -1,4 +1,5 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -21,6 +22,7 @@ export class ThemeService {
       root.classList.toggle('dark', dark);
       localStorage.setItem(STORAGE_KEY, this._mode());
       this.updateThemeColorMeta(dark);
+      this.updateSystemBars(dark);
     });
   }
 
@@ -33,6 +35,17 @@ export class ThemeService {
     if (meta) {
       meta.setAttribute('content', dark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
     }
+  }
+
+  /**
+   * Native app: match the status/navigation bar icons to the app theme, not the phone's.
+   * Otherwise a phone in dark mode draws white icons on the app's light background.
+   */
+  private updateSystemBars(dark: boolean): void {
+    if (!Capacitor.isNativePlatform()) return;
+    void SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(
+      () => undefined,
+    );
   }
 
   private initialMode(): ThemeMode {
