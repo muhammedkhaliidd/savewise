@@ -6,14 +6,27 @@
       <i [class]="text().icon + ' text-[var(--color-primary)]'" aria-hidden="true"></i>
       {{ text().title | translate }}
     </h3>
-    <p-button
-      icon="pi pi-plus"
-      severity="primary"
-      [rounded]="true"
-      size="small"
-      [ariaLabel]="text().add | translate"
-      (onClick)="addEntry.emit()"
-    />
+    <span class="flex items-center gap-2">
+      @if (showVoice()) {
+      <p-button
+        icon="pi pi-microphone"
+        severity="primary"
+        [outlined]="true"
+        [rounded]="true"
+        size="small"
+        [ariaLabel]="'voice.open' | translate"
+        (onClick)="voiceEntry.emit()"
+      />
+      }
+      <p-button
+        icon="pi pi-plus"
+        severity="primary"
+        [rounded]="true"
+        size="small"
+        [ariaLabel]="text().add | translate"
+        (onClick)="addEntry.emit()"
+      />
+    </span>
   </div>
 
   @if (entries().length === 0) {

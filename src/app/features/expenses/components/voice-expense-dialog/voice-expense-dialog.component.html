@@ -1,0 +1,221 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="'voice.title' | translate"
+  [style]="{ width: '90vw', maxWidth: '26rem' }"
+  [focusOnShow]="false"
+  (onShow)="onShow()"
+  (onHide)="onHide()"
+>
+  @switch (step()) {
+  <!-- Listening -->
+  @case ('recording') {
+  <div class="flex flex-col items-center gap-3 py-2 text-center">
+    <div class="relative flex h-20 w-20 items-center justify-center" aria-hidden="true">
+      @if (recorder.recording()) {
+      <span
+        class="voice-pulse absolute inset-0 rounded-full bg-[var(--color-primary)]/30"
+      ></span>
+      }
+      <span
+        class="relative flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-primary)] text-white"
+      >
+        <i class="pi pi-microphone !text-2xl"></i>
+      </span>
+    </div>
+    <p class="text-sm font-medium text-[var(--color-text)]" aria-live="polite">
+      @if (recorder.recording()) {
+      {{ 'voice.listening' | translate }}
+      <span class="ms-1 tabular-nums text-[var(--color-text-muted)]">{{ timer() }}</span>
+      } @else {
+      {{ 'voice.starting' | translate }}
+      }
+    </p>
+    <p class="text-xs text-[var(--color-text-muted)]">{{ 'voice.hint' | translate }}</p>
+    <div class="mt-1 flex w-full gap-2">
+      <p-button
+        [label]="'common.cancel' | translate"
+        severity="secondary"
+        [outlined]="true"
+        styleClass="w-full"
+        class="flex-1"
+        (onClick)="visible.set(false)"
+      />
+      <p-button
+        icon="pi pi-stop-circle"
+        [label]="'voice.done' | translate"
+        styleClass="w-full"
+        class="flex-1"
+        [disabled]="!recorder.recording()"
+        (onClick)="stopRecording()"
+      />
+    </div>
+    <button
+      type="button"
+      class="text-xs font-medium text-[var(--color-primary)] underline-offset-2 hover:underline"
+      (click)="typeInstead()"
+    >
+      <i class="pi pi-pencil me-1 !text-[10px]" aria-hidden="true"></i>
+      {{ 'voice.typeInstead' | translate }}
+    </button>
+  </div>
+  }
+
+  <!-- Typing -->
+  @case ('typing') {
+  <div class="grid gap-3">
+    <label for="voice-text" class="text-sm font-medium text-[var(--color-text)]">
+      {{ 'voice.typeLabel' | translate }}
+    </label>
+    <textarea
+      id="voice-text"
+      pTextarea
+      rows="3"
+      class="w-full"
+      [placeholder]="'voice.typePlaceholder' | translate"
+      [ngModel]="typedText()"
+      (ngModelChange)="typedText.set($event)"
+    ></textarea>
+    <div class="flex gap-2">
+      @if (canRecord) {
+      <p-button
+        icon="pi pi-microphone"
+        [label]="'voice.speak' | translate"
+        severity="secondary"
+        [outlined]="true"
+        styleClass="w-full"
+        class="flex-1"
+        (onClick)="startRecording()"
+      />
+      }
+      <p-button
+        icon="pi pi-sparkles"
+        [label]="'voice.read' | translate"
+        styleClass="w-full"
+        class="flex-1"
+        [disabled]="!typedText().trim()"
+        (onClick)="readText()"
+      />
+    </div>
+  </div>
+  }
+
+  <!-- Waiting for the AI -->
+  @case ('working') {
+  <div class="flex flex-col items-center gap-3 py-6 text-center" aria-live="polite">
+    <i class="pi pi-spin pi-spinner !text-3xl text-[var(--color-primary)]" aria-hidden="true"></i>
+    <p class="text-sm text-[var(--color-text)]">{{ 'voice.working' | translate }}</p>
+  </div>
+  }
+
+  <!-- Several expenses to check -->
+  @case ('review') {
+  <div class="grid gap-3">
+    @if (transcript()) {
+    <p
+      class="rounded-[var(--radius)] bg-[var(--color-bg)] px-3 py-2 text-xs italic text-[var(--color-text-muted)]"
+    >
+      “<bdi>{{ transcript() }}</bdi>”
+    </p>
+    }
+    <p class="text-sm font-medium text-[var(--color-text)]">
+      {{ 'voice.reviewTitle' | translate : { count: items().length } }}
+    </p>
+    <ul class="grid gap-2">
+      @for (item of items(); track $index) {
+      <li
+        class="flex items-center gap-2 rounded-[var(--radius)] border border-[var(--color-border)] py-2 ps-3 pe-1"
+      >
+        <span class="min-w-0 flex-1">
+          <span class="block truncate text-sm font-semibold text-[var(--color-text)]">
+            {{ item.label || ('voice.noLabel' | translate) }}
+          </span>
+          <span class="block text-xs font-semibold text-rose-600 tabular-nums dark:text-rose-400">
+            @if (item.type === 'metal') {
+            −{{ item.grams | number : '1.0-3' }} {{ 'voice.gramsShort' | translate }}
+            {{ item.purityLabel }} {{ 'metals.' + item.metal | translate }}
+            } @else {
+            −{{ item.amount | number : '1.2-2' }}
+            {{ item.currency ?? '' | displayCode | translate }}
+            }
+          </span>
+        </span>
+        <p-button
+          icon="pi pi-times"
+          severity="secondary"
+          [text]="true"
+          [rounded]="true"
+          size="small"
+          [ariaLabel]="'voice.removeItem' | translate : { name: item.label }"
+          (onClick)="removeItem($index)"
+        />
+      </li>
+      }
+    </ul>
+    <p class="text-[11px] text-[var(--color-text-muted)]">{{ 'voice.editLater' | translate }}</p>
+    <div class="flex gap-2">
+      <p-button
+        icon="pi pi-refresh"
+        [label]="'voice.again' | translate"
+        severity="secondary"
+        [outlined]="true"
+        styleClass="w-full"
+        class="flex-1"
+        (onClick)="tryAgain()"
+      />
+      <p-button
+        icon="pi pi-check"
+        [label]="'voice.addAll' | translate : { count: items().length }"
+        styleClass="w-full"
+        class="flex-1"
+        (onClick)="addAll()"
+      />
+    </div>
+  </div>
+  }
+
+  <!-- Something went wrong -->
+  @case ('error') {
+  <div class="flex flex-col items-center gap-3 py-2 text-center" role="alert">
+    <span
+      class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300"
+      aria-hidden="true"
+    >
+      <i class="pi pi-exclamation-triangle !text-xl"></i>
+    </span>
+    <p class="text-sm font-medium text-[var(--color-text)]">
+      {{ 'voice.errors.' + errorKind() | translate }}
+    </p>
+    @if (errorKind() === 'empty' && transcript()) {
+    <p class="text-xs italic text-[var(--color-text-muted)]">“<bdi>{{ transcript() }}</bdi>”</p>
+    }
+    @if (errorKind() === 'key' || errorKind() === 'no-key') {
+    <a
+      routerLink="/settings"
+      class="text-xs font-medium text-[var(--color-primary)] underline-offset-2 hover:underline"
+      (click)="visible.set(false)"
+      >{{ 'voice.openSettings' | translate }}</a
+    >
+    }
+    <div class="mt-1 flex w-full gap-2">
+      <p-button
+        icon="pi pi-pencil"
+        [label]="'voice.typeInstead' | translate"
+        severity="secondary"
+        [outlined]="true"
+        styleClass="w-full"
+        class="flex-1"
+        (onClick)="typeInstead()"
+      />
+      <p-button
+        icon="pi pi-refresh"
+        [label]="'voice.again' | translate"
+        styleClass="w-full"
+        class="flex-1"
+        (onClick)="tryAgain()"
+      />
+    </div>
+  </div>
+  }
+  }
+</p-dialog>

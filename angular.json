@@ -51,12 +51,24 @@
                 }
               ],
               "allowedCommonJsDependencies": ["currency-codes"],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/constants/ai-default-key.ts",
+                  "with": "src/app/core/constants/ai-default-key.local.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/constants/ai-default-key.ts",
+                  "with": "src/app/core/constants/ai-default-key.local.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

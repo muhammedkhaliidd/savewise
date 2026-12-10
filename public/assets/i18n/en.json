@@ -68,7 +68,23 @@
     "currentInterval": "Current interval",
     "editSyncInterval": "Edit sync interval",
     "editSyncIntervalHeader": "Edit Sync Interval",
-    "syncEvery": "Every {{value}} {{unit}}"
+    "syncEvery": "Every {{value}} {{unit}}",
+    "aiTitle": "Voice input (AI)",
+    "aiDesc": "Say or type your expenses and Google Gemini fills them in for you.",
+    "aiUsingBuiltIn": "Using the built-in key",
+    "aiUsingOwn": "Using your own key",
+    "aiNoKey": "No key yet",
+    "aiTest": "Test",
+    "aiTestOk": "The key works.",
+    "aiOwnKey": "Use your own key (optional)",
+    "aiReplaceKey": "Replace your key",
+    "aiKeyPlaceholder": "Paste a Gemini API key",
+    "aiShowKey": "Show key",
+    "aiHideKey": "Hide key",
+    "aiRemoveKey": "Remove your key",
+    "aiKeySaved": "API key saved",
+    "aiGetKey": "Get a free key",
+    "aiPrivacy": "Your key stays on this device. On the free tier Google may use requests to improve its products."
   },
   "dashboard": {
     "editSavings": "Edit Savings Entry",
@@ -195,6 +211,40 @@
     "removeMonthNamed": "Remove {{month}}",
     "removeMonthWithExpenses": "Delete {{month}} and its {{count}} expenses? This can't be undone.",
     "removeMonthWithOne": "Delete {{month}} and its 1 expense? This can't be undone."
+  },
+  "voice": {
+    "open": "Say or type expenses",
+    "title": "Add by voice",
+    "starting": "Starting the microphone…",
+    "listening": "Listening…",
+    "hint": "Say what you spent, e.g. \"150 pounds on food and 10 dollars Netflix\".",
+    "done": "Done",
+    "typeInstead": "Type instead",
+    "typeLabel": "Write what you spent",
+    "typePlaceholder": "e.g. 150 on food, 20 taxi, 10 USD Netflix",
+    "speak": "Speak",
+    "read": "Read it",
+    "working": "Understanding your expenses…",
+    "reviewTitle": "Found {{count}} expenses",
+    "noLabel": "Expense",
+    "gramsShort": "g",
+    "removeItem": "Remove {{name}}",
+    "editLater": "You can edit any of them after adding.",
+    "again": "Try again",
+    "recordAgain": "Record again",
+    "filledByVoice": "Filled in by voice",
+    "addAll": "Add {{count}}",
+    "openSettings": "Open Settings",
+    "errors": {
+      "no-key": "Voice input needs a Gemini API key. Add one in Settings.",
+      "key": "The API key was not accepted. Check it in Settings.",
+      "rate": "Too many requests right now. Wait a minute and try again.",
+      "network": "No connection. Check your internet and try again.",
+      "empty": "Couldn't find an expense with an amount.",
+      "failed": "Something went wrong. Please try again.",
+      "denied": "Microphone access is blocked. Allow it in your browser or phone settings, or type instead.",
+      "unsupported": "This browser can't record audio. Type instead."
+    }
   },
   "goals": {
     "listTitle": "Goals",
@@ -693,7 +743,8 @@
     "monthAdded": "{{month}} added",
     "monthExists": "{{month}} is already in your history",
     "monthRemoved": "Month removed",
-    "averageRangeSaved": "Average period updated"
+    "averageRangeSaved": "Average period updated",
+    "expensesAdded": "{{count}} expenses added"
   },
   "confirm": {
     "deleteEntry": "Delete Entry",

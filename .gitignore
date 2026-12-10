@@ -46,3 +46,6 @@ Thumbs.db
 resources/android/**/*
 
 .claude/**/*
+# Local secrets (built into the app, never committed)
+/environments/.env
+/src/app/core/constants/ai-default-key.local.ts

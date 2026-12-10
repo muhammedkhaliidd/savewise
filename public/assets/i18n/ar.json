@@ -68,7 +68,23 @@
     "currentInterval": "الفترة الحالية",
     "editSyncInterval": "تعديل فترة المزامنة",
     "editSyncIntervalHeader": "تعديل فترة المزامنة",
-    "syncEvery": "كل {{value}} {{unit}}"
+    "syncEvery": "كل {{value}} {{unit}}",
+    "aiTitle": "الإدخال الصوتي (ذكاء اصطناعي)",
+    "aiDesc": "قل أو اكتب مصروفاتك وسيملؤها Google Gemini لك.",
+    "aiUsingBuiltIn": "يتم استخدام المفتاح المدمج",
+    "aiUsingOwn": "يتم استخدام مفتاحك",
+    "aiNoKey": "لا يوجد مفتاح بعد",
+    "aiTest": "اختبار",
+    "aiTestOk": "المفتاح يعمل.",
+    "aiOwnKey": "استخدم مفتاحك الخاص (اختياري)",
+    "aiReplaceKey": "استبدال مفتاحك",
+    "aiKeyPlaceholder": "الصق مفتاح Gemini API",
+    "aiShowKey": "إظهار المفتاح",
+    "aiHideKey": "إخفاء المفتاح",
+    "aiRemoveKey": "حذف مفتاحك",
+    "aiKeySaved": "تم حفظ مفتاح API",
+    "aiGetKey": "احصل على مفتاح مجاني",
+    "aiPrivacy": "مفتاحك يبقى على هذا الجهاز. في الخطة المجانية قد تستخدم Google الطلبات لتحسين منتجاتها."
   },
   "dashboard": {
     "editSavings": "تعديل مدخرة",
@@ -195,6 +211,40 @@
     "removeMonthNamed": "حذف {{month}}",
     "removeMonthWithExpenses": "حذف {{month}} و{{count}} مصروفات؟ لا يمكن التراجع عن ذلك.",
     "removeMonthWithOne": "حذف {{month}} ومصروفه الوحيد؟ لا يمكن التراجع عن ذلك."
+  },
+  "voice": {
+    "open": "قل أو اكتب المصروفات",
+    "title": "إضافة بالصوت",
+    "starting": "جارٍ تشغيل الميكروفون…",
+    "listening": "أستمع…",
+    "hint": "قل ما صرفته، مثلًا: \"١٥٠ جنيه أكل و١٠ دولار نتفليكس\".",
+    "done": "تم",
+    "typeInstead": "اكتب بدلًا من ذلك",
+    "typeLabel": "اكتب ما صرفته",
+    "typePlaceholder": "مثال: ١٥٠ أكل، ٢٠ تاكسي، ١٠ دولار نتفليكس",
+    "speak": "تحدث",
+    "read": "اقرأ",
+    "working": "جارٍ فهم مصروفاتك…",
+    "reviewTitle": "تم العثور على {{count}} مصروفات",
+    "noLabel": "مصروف",
+    "gramsShort": "جم",
+    "removeItem": "حذف {{name}}",
+    "editLater": "يمكنك تعديل أي منها بعد الإضافة.",
+    "again": "حاول مرة أخرى",
+    "recordAgain": "سجّل مرة أخرى",
+    "filledByVoice": "تم الملء بالصوت",
+    "addAll": "إضافة {{count}}",
+    "openSettings": "فتح الإعدادات",
+    "errors": {
+      "no-key": "الإدخال الصوتي يحتاج مفتاح Gemini API. أضفه من الإعدادات.",
+      "key": "لم يتم قبول مفتاح API. راجعه في الإعدادات.",
+      "rate": "طلبات كثيرة الآن. انتظر دقيقة وحاول مرة أخرى.",
+      "network": "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+      "empty": "لم أجد مصروفًا بمبلغ.",
+      "failed": "حدث خطأ. حاول مرة أخرى.",
+      "denied": "الوصول إلى الميكروفون محظور. اسمح به من إعدادات المتصفح أو الهاتف، أو اكتب بدلًا من ذلك.",
+      "unsupported": "هذا المتصفح لا يستطيع التسجيل. اكتب بدلًا من ذلك."
+    }
   },
   "goals": {
     "listTitle": "الأهداف",
@@ -693,7 +743,8 @@
     "monthAdded": "تمت إضافة {{month}}",
     "monthExists": "{{month}} موجود بالفعل في السجل",
     "monthRemoved": "تم حذف الشهر",
-    "averageRangeSaved": "تم تحديث فترة المتوسط"
+    "averageRangeSaved": "تم تحديث فترة المتوسط",
+    "expensesAdded": "تمت إضافة {{count}} مصروفات"
   },
   "confirm": {
     "deleteEntry": "حذف المدخرة",

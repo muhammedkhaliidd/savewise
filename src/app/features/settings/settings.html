@@ -94,6 +94,117 @@
     </div>
   </div>
 
+  <!-- Voice input (AI) -->
+  <div
+    class="bg-[var(--color-surface)] rounded-[var(--radius)] shadow-sm border border-[var(--color-border)] p-3 sm:p-4"
+  >
+    <h3
+      class="flex items-center gap-2 text-base font-semibold mb-1 text-[var(--color-text)] sm:text-lg"
+    >
+      <i class="pi pi-microphone text-[var(--color-primary)]" aria-hidden="true"></i>
+      {{ 'settings.aiTitle' | translate }}
+    </h3>
+    <p class="text-xs text-[var(--color-text-muted)] mb-3">
+      {{ 'settings.aiDesc' | translate }}
+    </p>
+
+    <div class="mb-3 flex items-center justify-between gap-2">
+      <p class="min-w-0 text-sm text-[var(--color-text)]">
+        @if (aiKey.ownKey()) {
+        {{ 'settings.aiUsingOwn' | translate }}
+        } @else if (aiKey.usingBuiltIn()) {
+        {{ 'settings.aiUsingBuiltIn' | translate }}
+        } @else {
+        {{ 'settings.aiNoKey' | translate }}
+        }
+      </p>
+      <span class="flex shrink-0 items-center gap-2">
+        @if (aiKey.ownKey()) {
+        <p-button
+          icon="pi pi-trash"
+          severity="danger"
+          [outlined]="true"
+          [rounded]="true"
+          size="small"
+          [ariaLabel]="'settings.aiRemoveKey' | translate"
+          (onClick)="removeAiKey()"
+        />
+        }
+        @if (aiKey.hasKey()) {
+        <p-button
+          [label]="'settings.aiTest' | translate"
+          icon="pi pi-check-circle"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          [loading]="keyTest() === 'testing'"
+          (onClick)="testAiKey()"
+        />
+        }
+      </span>
+    </div>
+
+    @if (keyTest() === 'ok') {
+    <p
+      class="mb-3 flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+      role="status"
+    >
+      <i class="pi pi-check-circle" aria-hidden="true"></i>{{ 'settings.aiTestOk' | translate }}
+    </p>
+    } @else if (keyTest() === 'error') {
+    <p
+      class="mb-3 flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-300"
+      role="alert"
+    >
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>{{ keyTestError() }}
+    </p>
+    }
+
+    <label for="ai-key" class="mb-1 block text-xs font-medium text-[var(--color-text)]">
+      {{ (aiKey.ownKey() ? 'settings.aiReplaceKey' : 'settings.aiOwnKey') | translate }}
+    </label>
+    <div class="flex items-center gap-2">
+      <span class="relative min-w-0 flex-1">
+        <input
+          id="ai-key"
+          pInputText
+          [type]="showKey() ? 'text' : 'password'"
+          autocomplete="off"
+          spellcheck="false"
+          class="w-full pe-10"
+          [placeholder]="'settings.aiKeyPlaceholder' | translate"
+          [ngModel]="keyDraft()"
+          (ngModelChange)="keyDraft.set($event)"
+          (keydown.enter)="saveAiKey()"
+        />
+        <button
+          type="button"
+          class="absolute inset-y-0 end-0 flex w-10 items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+          [attr.aria-label]="(showKey() ? 'settings.aiHideKey' : 'settings.aiShowKey') | translate"
+          [attr.aria-pressed]="showKey()"
+          (click)="showKey.set(!showKey())"
+        >
+          <i [class]="showKey() ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true"></i>
+        </button>
+      </span>
+      <p-button
+        [label]="'common.save' | translate"
+        [disabled]="!keyDraft().trim()"
+        (onClick)="saveAiKey()"
+      />
+    </div>
+    <p class="mt-2 text-[11px] leading-snug text-[var(--color-text-muted)]">
+      <a
+        [href]="freeKeyUrl"
+        target="_blank"
+        rel="noopener"
+        class="font-medium text-[var(--color-primary)] underline-offset-2 hover:underline"
+        >{{ 'settings.aiGetKey' | translate }}</a
+      >
+      · {{ 'settings.aiPrivacy' | translate }}
+    </p>
+  </div>
+
   <!-- Sync interval -->
   <div
     class="bg-[var(--color-surface)] rounded-[var(--radius)] shadow-sm border border-[var(--color-border)] p-3 sm:p-4"

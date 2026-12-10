@@ -62,6 +62,9 @@ export class SavingsListComponent {
   deleteEntry = output<string>();
   editEntry = output<SavingsEntry>();
   addEntry = output<void>();
+  /** Shows a mic button next to "+" (expenses: say or type expenses for the AI). */
+  showVoice = input(false);
+  voiceEntry = output<void>();
   toggleActive = output<{ id: string; active: boolean }>();
   reorder = output<SavingsEntry[]>();
 
