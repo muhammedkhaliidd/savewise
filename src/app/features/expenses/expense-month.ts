@@ -32,10 +32,7 @@ import { OverlayStackService } from '../../core/services/overlay-stack.service';
 import { ToastService } from '../../core/services/toast.service';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { DisplayCodePipe } from '../../core/pipes/display-code.pipe';
-import {
-  VoiceExpenseDialogComponent,
-  type VoiceSingleResult,
-} from './components/voice-expense-dialog/voice-expense-dialog.component';
+import { ExpenseAddComponent } from './components/expense-add/expense-add.component';
 
 /** One month of the history (`/expenses/YYYY-MM`): its total and its expense list. */
 @Component({
@@ -48,7 +45,7 @@ import {
     DialogModule,
     SavingsFormComponent,
     SavingsListComponent,
-    VoiceExpenseDialogComponent,
+    ExpenseAddComponent,
     DisplayCodePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -67,12 +64,6 @@ export class ExpenseMonth implements OnInit {
   private readonly route = inject(ActivatedRoute);
 
   readonly editExpenseForm = viewChild<SavingsFormComponent>('editExpenseForm');
-  readonly addExpenseForm = viewChild<SavingsFormComponent>('addExpenseForm');
-  readonly voiceDialogVisible = signal(false);
-  /** What was heard when the Add form was filled by voice; null when opened with "+". */
-  readonly voiceTranscript = signal<string | null>(null);
-
-  readonly addDialogVisible = signal(false);
   readonly editDialogVisible = signal(false);
   private editingId: string | null = null;
 
@@ -121,47 +112,6 @@ export class ExpenseMonth implements OnInit {
     this.exchangeStore.loadFromStorage();
     this.metalStore.loadFromStorage();
     this.expensesStore.loadFromStorage();
-  }
-
-  onAddClicked(): void {
-    this.voiceTranscript.set(null);
-    this.addDialogVisible.set(true);
-  }
-
-  /** One expense understood from voice/text: open it in the Add form to confirm. */
-  onVoiceSingle({ entry, transcript }: VoiceSingleResult): void {
-    this.voiceTranscript.set(transcript);
-    this.addDialogVisible.set(true);
-    setTimeout(() => this.addExpenseForm()?.setValues({ ...entry, id: '' }), 0);
-  }
-
-  /** The voice result in the Add form isn't right: drop it and record again. */
-  recordAgain(): void {
-    this.addDialogVisible.set(false);
-    this.voiceTranscript.set(null);
-    this.voiceDialogVisible.set(true);
-  }
-
-  /** Several expenses confirmed in the voice dialog. */
-  onVoiceMany(entries: SavingsFormValue[]): void {
-    const month = this.month();
-    if (!month) return;
-    for (const entry of entries) this.expensesStore.addEntry(entry, month);
-    this.toast.success(
-      this.translate.instant('toast.saved'),
-      this.translate.instant('toast.expensesAdded', { count: entries.length }),
-    );
-  }
-
-  onAdded(entry: SavingsFormValue): void {
-    const month = this.month();
-    if (!month) return;
-    this.expensesStore.addEntry(entry, month);
-    this.addDialogVisible.set(false);
-    this.toast.success(
-      this.translate.instant('toast.saved'),
-      this.translate.instant('toast.expenseAdded'),
-    );
   }
 
   onEditClicked(entry: SavingsEntry): void {

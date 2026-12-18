@@ -46,6 +46,7 @@ export const SavingsStore = signalStore(
         ...entry,
         type: entry.type ?? 'money',
         id: generateId(),
+        createdAt: new Date().toISOString(),
       };
       const newDate = new Date().toISOString();
       const newEntries = [...store.entries(), newEntry];

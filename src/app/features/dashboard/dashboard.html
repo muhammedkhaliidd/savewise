@@ -8,6 +8,8 @@
     [baseCurrency]="exchangeStore.currentBase()"
   />
 
+  <app-quick-expense />
+
   <app-dashboard-stats
     [entryCount]="savingsStore.entryCount()"
     [goalsCount]="goalsStore.goalsWithProgress().length"

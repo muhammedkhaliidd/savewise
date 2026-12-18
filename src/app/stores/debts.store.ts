@@ -60,7 +60,15 @@ export const DebtsStore = signalStore(
 
     return {
       addEntry(entry: Omit<DebtEntry, 'id'>): void {
-        save([...store.entries(), { ...entry, type: entry.type ?? 'money', id: generateId() }]);
+        save([
+          ...store.entries(),
+          {
+            ...entry,
+            type: entry.type ?? 'money',
+            id: generateId(),
+            createdAt: new Date().toISOString(),
+          },
+        ]);
       },
       updateEntry(id: string, changes: Partial<DebtEntry>): void {
         save(store.entries().map((e) => (e.id === id ? { ...e, ...changes } : e)));

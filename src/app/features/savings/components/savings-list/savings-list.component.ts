@@ -22,6 +22,8 @@ import { ConfirmService } from '../../../../core/services/confirm.service';
 import { DisplayCodePipe } from '../../../../core/pipes/display-code.pipe';
 import { metalIcon, metalLabelKey } from '../../../metals/constants/metal-options';
 import { valueEntryInBase } from '../../savings-value.util';
+import { entryAddedAt, formatAddedAt } from '../../entry-date.util';
+import { LocaleService } from '../../../../core/services/locale.service';
 
 @Component({
   selector: 'app-savings-list',
@@ -43,6 +45,7 @@ import { valueEntryInBase } from '../../savings-value.util';
 export class SavingsListComponent {
   private readonly confirmService = inject(ConfirmService);
   private readonly translate = inject(TranslateService);
+  private readonly localeService = inject(LocaleService);
   private readonly langTick = toSignal(this.translate.onLangChange, { initialValue: null });
 
   entries = input.required<SavingsEntry[]>();
@@ -72,6 +75,14 @@ export class SavingsListComponent {
     this.langTick();
     return [...this.entries()];
   });
+
+  /** When the entry was added, e.g. "Dec 12, 3:45 PM"; null if unknown. */
+  addedAt(entry: SavingsEntry): { label: string; iso: string } | null {
+    const date = entryAddedAt(entry);
+    return date
+      ? { label: formatAddedAt(date, this.localeService.locale()), iso: date.toISOString() }
+      : null;
+  }
 
   readonly isDebt = computed(() => this.variant() === 'debt');
   readonly isExpense = computed(() => this.variant() === 'expense');

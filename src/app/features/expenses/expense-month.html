@@ -47,11 +47,14 @@
     [valueFn]="valueFn"
     (deleteEntry)="expensesStore.deleteEntry($event)"
     (editEntry)="onEditClicked($event)"
-    (addEntry)="onAddClicked()"
+    (addEntry)="expenseAdd.openManual()"
     [showVoice]="true"
-    (voiceEntry)="voiceDialogVisible.set(true)"
+    (voiceEntry)="expenseAdd.openVoice()"
     (reorder)="onReorder($event)"
   />
+
+  <!-- Add form + say/type expenses (AI) -->
+  <app-expense-add #expenseAdd [month]="month()!" />
   }
 </div>
 
@@ -72,48 +75,3 @@
     (entryAdded)="onEdited($event)"
   />
 </p-dialog>
-
-<!-- Add Expense Dialog -->
-<p-dialog
-  [(visible)]="addDialogVisible"
-  [modal]="true"
-  [header]="'expenses.addExpense' | translate"
-  [style]="{ width: '90vw', maxWidth: '30rem' }"
-  (onShow)="overlayStack.register('add-expense', () => addDialogVisible.set(false))"
-  (onHide)="overlayStack.release('add-expense')"
->
-  @if (voiceTranscript() !== null) {
-  <div
-    class="mb-3 flex items-center gap-2 rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] py-1 ps-3 pe-1"
-  >
-    <i class="pi pi-microphone shrink-0 text-xs text-[var(--color-primary)]" aria-hidden="true"></i>
-    <p class="min-w-0 flex-1 line-clamp-2 text-xs italic text-[var(--color-text-muted)]">
-      @if (voiceTranscript()) { “<bdi>{{ voiceTranscript() }}</bdi>” } @else {
-      {{ 'voice.filledByVoice' | translate }}
-      }
-    </p>
-    <p-button
-      icon="pi pi-replay"
-      [label]="'voice.recordAgain' | translate"
-      [text]="true"
-      size="small"
-      styleClass="shrink-0 whitespace-nowrap"
-      (onClick)="recordAgain()"
-    />
-  </div>
-  }
-  <app-savings-form
-    #addExpenseForm
-    variant="expense"
-    [baseCurrency]="exchangeStore.currentBase()"
-    (entryAdded)="onAdded($event)"
-  />
-</p-dialog>
-
-<!-- Say or type expenses (AI) -->
-<app-voice-expense-dialog
-  [(visible)]="voiceDialogVisible"
-  [baseCurrency]="exchangeStore.currentBase()"
-  (single)="onVoiceSingle($event)"
-  (many)="onVoiceMany($event)"
-/>

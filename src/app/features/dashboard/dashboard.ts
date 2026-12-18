@@ -5,6 +5,7 @@ import { GoalsChartComponent } from '../goals/components/goals-chart/goals-chart
 import { DashboardStatsComponent, NearestTarget } from './components/dashboard-stats/dashboard-stats.component';
 import { SavingsBreakdownComponent } from './components/savings-breakdown/savings-breakdown.component';
 import { GoalCardsComponent } from './components/goal-cards/goal-cards.component';
+import { QuickExpenseComponent } from './components/quick-expense/quick-expense.component';
 import { SavingsStore } from '../../stores/savings.store';
 import { DebtsStore } from '../../stores/debts.store';
 import { ExpensesStore } from '../../stores/expenses.store';
@@ -22,6 +23,7 @@ import { SavingsCalcStore } from '../../stores/savings-calc.store';
     DashboardStatsComponent,
     SavingsBreakdownComponent,
     GoalCardsComponent,
+    QuickExpenseComponent,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',

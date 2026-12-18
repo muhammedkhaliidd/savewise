@@ -101,6 +101,14 @@
               }
             }
           </p>
+          @let added = addedAt(entry);
+          @if (added) {
+          <p class="mt-0.5 flex items-center gap-1 text-[11px] leading-tight text-[var(--color-text-muted)]">
+            <i class="pi pi-clock" style="font-size: 10px" aria-hidden="true"></i>
+            <span class="sr-only">{{ 'common.addedOn' | translate }}</span>
+            <time [attr.datetime]="added.iso">{{ added.label }}</time>
+          </p>
+          }
         </div>
         <div class="flex items-center gap-2">
           @if (!isExpense()) {

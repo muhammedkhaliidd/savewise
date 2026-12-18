@@ -26,7 +26,8 @@
     "unit": "Unit",
     "from": "From",
     "to": "To",
-    "base": "base"
+    "base": "base",
+    "addedOn": "Added"
   },
   "nav": {
     "back": "Back",
@@ -114,6 +115,10 @@
       "title": "Goal Progress",
       "empty": "No goals yet. Add goals to start tracking.",
       "by": "by"
+    },
+    "quickExpense": {
+      "title": "Quick expense",
+      "hint": "Adds to {{month}}"
     }
   },
   "savings": {

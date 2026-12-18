@@ -13,6 +13,8 @@ export interface SavingsEntry {
   label?: string;
   order?: number;
   active?: boolean;
+  /** When the entry was added (ISO). Older entries don't have it; see `entryAddedAt`. */
+  createdAt?: string;
 }
 
 export interface SavingsState {
